@@ -1,0 +1,476 @@
+/* ============================================
+   The Diamond Grimoire — From-Scratch Stylesheet
+   No Bootstrap. All custom.
+   ============================================ */
+
+/* ── Reset & Base ── */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Font family definition for the whole page */
+body {
+    font-family: 'Lato', Georgia, sans-serif;
+    background-color: #fff5f9;
+    background-image: url('../images/fabricbackground.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #4a2540;
+    line-height: 1.7;
+}
+
+/* ── Navigation ── */
+#grimoire-nav {
+    background-color: rgba(253, 248, 242, 0.97);
+    border-bottom: 1px solid #C9A87C;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.grimoire-nav-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.8rem !important;
+    color: #c9567e !important;
+    letter-spacing: 2px;
+    text-transform: none !important;
+    text-decoration: none !important;
+    margin-left: 0 !important;
+}
+
+.grimoire-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+/* Font color for nav links */
+.grimoire-nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4a2540;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    transition: color 0.2s;
+}
+
+.grimoire-nav-links a:hover {
+    color: #C9A87C;
+}
+
+.grimoire-nav-active {
+    color: #c9567e !important;
+}
+
+/* ── Page Header ── */
+#grimoire-header {
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+}
+
+/* Font family for headings — Cormorant Garamond serif */
+#grimoire-header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 6px;
+    /* Font color — deep rose gold gradient */
+    background: linear-gradient(90deg, #7a5100, #c9922a, #e8c96a, #d4a444, #e8c96a, #c9922a, #7a5100);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+}
+
+.grimoire-sparkles {
+    font-size: 1.2rem;
+    color: #C9A87C;
+    letter-spacing: 6px;
+    margin-bottom: 1rem;
+}
+
+/* Font family and color for subtitle */
+.grimoire-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #d988b8;
+    margin-bottom: 2rem;
+}
+
+.grimoire-anchor-btn {
+    display: inline-block;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C9A87C;
+    border: 1.5px solid #C9A87C;
+    padding: 0.8rem 2.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.grimoire-anchor-btn:hover {
+    background-color: #C9A87C;
+    color: white;
+}
+
+/* ── Main content div ── */
+#grimoire-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+}
+
+/* Section headings font family and color */
+#grimoire-main h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: #c9567e;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+}
+
+#grimoire-main h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #c9567e;
+    margin-bottom: 0.5rem;
+}
+
+.section-intro {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #d988b8;
+    margin-bottom: 1.8rem;
+    max-width: 700px;
+}
+
+/* Divider line under section headings */
+#grimoire-main h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: #C9A87C;
+    margin: 0.5rem 0 1.2rem;
+}
+
+/* ── Intro Section div ── */
+#grimoire-intro {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+}
+
+.intro-text-block {
+    flex: 1.4;
+}
+
+/* Body text font color */
+.intro-text-block p {
+    font-size: 0.97rem;
+    color: #4a2540;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.intro-text-block em {
+    font-style: italic;
+    color: #c9567e;
+}
+
+.intro-image-block {
+    flex: 1;
+    text-align: center;
+}
+
+.intro-image-block img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 14px;
+    border: 1px solid #fbd7ea;
+    display: block;
+    margin: 0 auto 0.6rem;
+}
+
+.img-caption {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #C9A87C;
+}
+
+/* ── The 4 Cs Section div ── */
+#the-four-cs {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    scroll-margin-top: 70px;
+}
+
+/* Ordered list with unordered sub-lists */
+.four-cs-list {
+    list-style: none;
+    counter-reset: cs-counter;
+    padding: 0;
+}
+
+.four-cs-list > li {
+    counter-increment: cs-counter;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #fbd7ea;
+}
+
+.four-cs-list > li:last-child {
+    border-bottom: none;
+}
+
+.four-cs-list > li::before {
+    content: counter(cs-counter, upper-roman) ". ";
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    color: #C9A87C;
+    font-weight: 600;
+}
+
+.c-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #c9567e;
+    letter-spacing: 1px;
+    margin-right: 0.5rem;
+}
+
+.c-desc {
+    font-size: 0.92rem;
+    color: #4a2540;
+}
+
+/* Unordered sub-lists embedded in the ordered list */
+.c-sublist {
+    list-style: none;
+    padding: 0.8rem 0 0 1.5rem;
+    margin: 0;
+}
+
+.c-sublist li {
+    font-size: 0.87rem;
+    color: #888;
+    padding: 0.25rem 0;
+    line-height: 1.6;
+}
+
+.c-sublist li::before {
+    content: "✦  ";
+    color: #C9A87C;
+    font-size: 0.7rem;
+}
+
+/* ── Two-column layout div ── */
+#grimoire-columns {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+}
+
+#grimoire-famous {
+    flex: 1.5;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 3rem;
+}
+
+.famous-stone {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid #fbd7ea;
+}
+
+.famous-stone:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.famous-stone p {
+    font-size: 0.92rem;
+    color: #4a2540;
+    line-height: 1.8;
+}
+
+#grimoire-sidebar {
+    flex: 1;
+    background-color: rgba(255, 245, 249, 0.92);
+    border: 1px solid #fbd7ea;
+    border-radius: 18px;
+    padding: 2rem;
+}
+
+/* Sidebar heading font */
+#grimoire-sidebar h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    color: #c9567e;
+    margin-bottom: 1rem;
+}
+
+/* Sidebar unordered list */
+.sidebar-facts {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.sidebar-facts li {
+    font-size: 0.84rem;
+    color: #4a2540;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #fbd7ea;
+    line-height: 1.6;
+}
+
+.sidebar-facts li::before {
+    content: "◇  ";
+    color: #C9A87C;
+}
+
+.sidebar-image-wrap img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 0.4rem;
+}
+
+/* ── YouTube Video div ── */
+#grimoire-video {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 0 auto 1rem;
+    max-width: 820px;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-note {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #C9A87C;
+    margin-top: 0.5rem;
+}
+
+/* ── Tableau div ── */
+#grimoire-tableau {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+}
+
+.tableau-wrapper {
+    margin-top: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #fbd7ea;
+}
+
+/* ── Footer ── */
+#grimoire-footer {
+    background-color: #87a878;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.footer-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: white;
+    margin-bottom: 0.3rem;
+}
+
+.footer-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.2rem;
+}
+
+.footer-sub a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-nav a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+.footer-nav a:hover {
+    color: white;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    #grimoire-intro {
+        flex-direction: column;
+    }
+
+    #grimoire-columns {
+        flex-direction: column;
+    }
+
+    #grimoire-nav {
+        text-align: center;
+    }
+
+    #grimoire-nav a {
+        margin: 0 0.6rem;
+    }
+}

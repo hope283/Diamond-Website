@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Cut Quiz — The Diamond Atelier</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="../styles/main.css">
+
+    <style>
+        /* ── Quiz page wrapper ── */
+        .quiz-page {
+            min-height: 100vh;
+            padding: 4rem 1rem 6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .quiz-page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .quiz-page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, #7a5100, #c9922a, #daa84a, #e8c96a, #d4a444, #e8c96a, #daa84a, #c9922a, #7a5100);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quiz-page-header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #d988b8;
+            margin-top: 0.5rem;
+        }
+
+        .sparkle-row {
+            color: #C9A87C;
+            letter-spacing: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ── Progress bar ── */
+        .quiz-progress-wrap {
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-progress-label {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #C9A87C;
+            margin-bottom: 0.5rem;
+            text-align: right;
+        }
+
+        .quiz-progress-bar-track {
+            width: 100%;
+            height: 3px;
+            background: #fbd7ea;
+            border-radius: 3px;
+        }
+
+        .quiz-progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9567e, #C9A87C);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* ── Question card ── */
+        .quiz-card {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #fbd7ea;
+            border-radius: 24px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 12px 40px rgba(201, 86, 126, 0.08);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .quiz-card.fade-out {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .quiz-question-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #C9A87C;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-question-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 3vw, 1.75rem);
+            font-weight: 400;
+            color: #c9567e;
+            margin-bottom: 1.8rem;
+            line-height: 1.4;
+        }
+
+        /* ── Answer options ── */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.2rem;
+            border: 1.5px solid #fbd7ea;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s, transform 0.15s;
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: #c9567e;
+            background: #fff5f9;
+            transform: translateX(4px);
+        }
+
+        .quiz-option.selected {
+            border-color: #c9567e;
+            background: #fff0f5;
+        }
+
+        .quiz-option.selected .option-dot {
+            background: #c9567e;
+            border-color: #c9567e;
+        }
+
+        .option-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #fbd7ea;
+            flex-shrink: 0;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .option-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: #C9A87C;
+            font-style: italic;
+            min-width: 14px;
+        }
+
+        .option-text {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            color: #4a2540;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        /* ── Next button ── */
+        .quiz-next-btn {
+            margin-top: 2rem;
+            width: 100%;
+            background: transparent;
+            border: 1.5px solid #C9A87C;
+            color: #C9A87C;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0.85rem;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .quiz-next-btn:hover:not(:disabled) {
+            background: #C9A87C;
+            color: white;
+        }
+
+        .quiz-next-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ── Result card ── */
+        .result-card {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #fbd7ea;
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 16px 50px rgba(201, 86, 126, 0.12);
+            display: none;
+        }
+
+        .result-label {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #C9A87C;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-cut-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 300;
+            color: #c9567e;
+            letter-spacing: 3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #C9A87C;
+            margin-bottom: 1.8rem;
+        }
+
+        .result-img-wrap {
+            margin: 0 auto 2rem;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #C9A87C;
+            box-shadow: 0 8px 30px rgba(201, 168, 124, 0.25);
+        }
+
+        .result-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #4a2540;
+            line-height: 1.9;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-atelier-sm {
+            background: transparent;
+            border: 1.5px solid #C9A87C;
+            color: #C9A87C;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 0.7rem 2rem;
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-atelier-sm:hover {
+            background: #C9A87C;
+            color: white;
+        }
+
+        .btn-atelier-pink {
+            background: transparent;
+            border: 1.5px solid #c9567e;
+            color: #c9567e;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 0.7rem 2rem;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-atelier-pink:hover {
+            background: #c9567e;
+            color: white;
+        }
+
+        /* ── Facets badge on result ── */
+        .result-facets {
+            display: inline-block;
+            background: #fbd7ea;
+            color: #c9567e;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">✦ The Diamond Atelier</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cuts.html">Diamond Cuts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+                    <li class="nav-item"><a class="nav-link" href="grimoire.html">The Grimoire</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="quiz.html">Diamond Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── Quiz Page ── -->
+    <div class="quiz-page">
+
+        <div class="quiz-page-header">
+            <p class="sparkle-row">✦ &nbsp; ✦ &nbsp; ✦</p>
+            <h1>Find Your Diamond</h1>
+            <p>Five questions. One soulmate cut. Let's begin.</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="quiz-progress-wrap" id="progressWrap">
+            <div class="quiz-progress-label" id="progressLabel">Question 1 of 5</div>
+            <div class="quiz-progress-bar-track">
+                <div class="quiz-progress-bar-fill" id="progressFill" style="width: 20%;"></div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="quiz-card" id="quizCard">
+            <div class="quiz-question-num" id="questionNum">Question 1</div>
+            <div class="quiz-question-text" id="questionText"></div>
+            <div class="quiz-options" id="optionsContainer"></div>
+            <button class="quiz-next-btn" id="nextBtn" disabled onclick="nextQuestion()">
+                Continue &nbsp; →
+            </button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+            <p class="result-label">Your soulmate cut is</p>
+            <h2 class="result-cut-name" id="resultName"></h2>
+            <p class="result-tagline" id="resultTagline"></p>
+            <div class="result-img-wrap">
+                <img id="resultImg" src="" alt="Your diamond cut">
+            </div>
+            <span class="result-facets" id="resultFacets"></span>
+            <p class="result-description" id="resultDesc"></p>
+            <div class="result-actions">
+                <button class="btn-atelier-pink" onclick="restartQuiz()">Retake the Quiz</button>
+                <a class="btn-atelier-sm" href="cuts.html">Explore All Cuts</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer>
+        <div class="container">
+            <p class="footer-brand">✦ The Diamond Atelier ✦</p>
+            <p class="footer-tagline">Where every facet tells a story</p>
+            <div class="footer-links mt-3">
+                <a href="cuts.html">Cuts</a>
+                <a href="resume.html">Résumé</a>
+                <a href="grimoire.html">Grimoire</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ── Quiz data ── */
+        const questions = [
+            {
+                text: "Your dream getaway is...",
+                options: [
+                    { letter: "A", text: "A Santorini cliffside at golden hour",         cuts: ["Oval", "Pear"] },
+                    { letter: "B", text: "Paris — cobblestones, galleries, grey skies",  cuts: ["Emerald", "Asscher"] },
+                    { letter: "C", text: "An enchanted cottage in the English countryside", cuts: ["Cushion", "Heart"] },
+                    { letter: "D", text: "A Manhattan penthouse with skyline views",     cuts: ["Princess", "Radiant"] },
+                    { letter: "E", text: "A sun-drenched Italian villa on the coast",    cuts: ["Round", "Marquise"] }
+                ]
+            },
+            {
+                text: "Your personal style is best described as...",
+                options: [
+                    { letter: "A", text: "Timeless — classic pieces that never go out of style", cuts: ["Round", "Emerald"] },
+                    { letter: "B", text: "Bold — I dress to be noticed",                cuts: ["Princess", "Radiant"] },
+                    { letter: "C", text: "Romantic — vintage details and soft fabrics", cuts: ["Cushion", "Heart"] },
+                    { letter: "D", text: "Ethereal — floaty, feminine, a little dreamy", cuts: ["Oval", "Pear"] },
+                    { letter: "E", text: "Dramatic — architectural, striking, unforgettable", cuts: ["Marquise", "Asscher"] }
+                ]
+            },
+            {
+                text: "Pick the Friday night that calls to you...",
+                options: [
+                    { letter: "A", text: "Candlelit dinner at a beautiful restaurant",  cuts: ["Round", "Emerald"] },
+                    { letter: "B", text: "Dancing somewhere glamorous until midnight",  cuts: ["Marquise", "Radiant"] },
+                    { letter: "C", text: "Cozy at home — candles, a film, a blanket",  cuts: ["Cushion", "Heart"] },
+                    { letter: "D", text: "A rooftop gathering with good conversation",  cuts: ["Princess", "Asscher"] },
+                    { letter: "E", text: "A sunset picnic somewhere wildly beautiful",  cuts: ["Oval", "Pear"] }
+                ]
+            },
+            {
+                text: "Choose a flower that speaks to you...",
+                options: [
+                    { letter: "A", text: "A deep red garden rose",                      cuts: ["Heart", "Round"] },
+                    { letter: "B", text: "A single black orchid",                       cuts: ["Emerald", "Asscher"] },
+                    { letter: "C", text: "An overflowing blush peony",                  cuts: ["Cushion", "Oval"] },
+                    { letter: "D", text: "A sculptural white calla lily",               cuts: ["Marquise", "Princess"] },
+                    { letter: "E", text: "Wild poppies in a sunlit field",              cuts: ["Pear", "Radiant"] }
+                ]
+            },
+            {
+                text: "Your dream engagement ring setting is...",
+                options: [
+                    { letter: "A", text: "A simple solitaire — nothing should upstage the stone", cuts: ["Round", "Princess"] },
+                    { letter: "B", text: "Vintage halo with intricate milgrain detailing", cuts: ["Cushion", "Asscher"] },
+                    { letter: "C", text: "A twisted pavé band — delicate and romantic",  cuts: ["Oval", "Pear"] },
+                    { letter: "D", text: "Long and dramatic — something that commands the room", cuts: ["Emerald", "Marquise"] },
+                    { letter: "E", text: "Something symbolic and deeply personal",       cuts: ["Heart", "Radiant"] }
+                ]
+            }
+        ];
+
+        /* ── Cut result data ── */
+        const results = {
+            "Round": {
+                tagline: "Pure, timeless, endlessly brilliant",
+                facets: "57–58 facets",
+                image: "../images/RoundHome.jpg",
+                description: "You are the classic romantic — warm, radiant, and universally beloved. Like the round brilliant, you light up every room with effortless grace. You don't need to try hard; your brilliance is simply who you are. Designed in 1919 for maximum light return, this cut was made for someone who gets it right without overthinking it. That's you."
+            },
+            "Princess": {
+                tagline: "Sharp edges, royal soul",
+                facets: "58+ facets",
+                image: "../images/PrincessHome.jpg",
+                description: "Bold, modern, and unapologetically yourself — you know exactly what you want and you go after it. The princess cut reflects your sharp eye for perfection and your quietly commanding energy. You don't follow trends; you set them. There is nothing accidental about you, and everyone in the room can tell."
+            },
+            "Emerald": {
+                tagline: "Still waters run deep",
+                facets: "57 facets",
+                image: "../images/EmeraldHome.jpg",
+                description: "Cool, collected, and endlessly sophisticated. You are the most interesting person in the room — and you know it without needing to announce it. The emerald cut's hall-of-mirrors depth reflects your architectural mind and your deep appreciation for the truly beautiful. You value substance over spectacle. Always."
+            },
+            "Oval": {
+                tagline: "Grace in every curve",
+                facets: "56–58 facets",
+                image: "../images/Oval.jpg",
+                description: "Graceful, gentle, and effortlessly chic. You have a romantic soul and a quietly creative heart. The oval cut mirrors your rare ability to take something classic and make it entirely your own. You move through the world with ease and intention, and the people around you feel warmer for it."
+            },
+            "Pear": {
+                tagline: "Romantic at heart, unique by nature",
+                facets: "58 facets",
+                image: "../images/Pear.jpg",
+                description: "Dreamy, delicate, and one of a kind. Like the pear cut, you hold softness and strength in the same breath — a balance that most people spend a lifetime searching for. You are a romantic to the core, drawn to beauty and meaning in equal measure. There is truly no one else quite like you."
+            },
+            "Marquise": {
+                tagline: "Born to be adored",
+                facets: "58 facets",
+                image: "../images/Marquise.jpg",
+                description: "Dramatic, passionate, and completely magnetic. You were made to be noticed — not because you demand attention, but because you simply can't help it. The marquise was commissioned by King Louis XV to immortalize the smile of the woman he loved most. It was practically designed for someone like you."
+            },
+            "Cushion": {
+                tagline: "Soft magic, eternal warmth",
+                facets: "58–64 facets",
+                image: "../images/Cushion.jpg",
+                description: "Warm, whimsical, and wonderfully timeless. You bring softness and magic to everything you touch, and the people in your life feel it deeply. The cushion cut's antique charm and romantic fire have captivated hearts for over a century — just like you have a way of making every moment feel enchanted."
+            },
+            "Radiant": {
+                tagline: "Light from every angle",
+                facets: "70 facets",
+                image: "../images/Radiant.jpg",
+                description: "Vibrant, multi-faceted, and absolutely full of life. You bring brilliance and depth together — the rarest of combinations. The radiant cut was literally invented in 1977 to hold more light than any other shape. With 70 facets, it was built for someone who can't be contained by a single dimension. Just like you."
+            },
+            "Asscher": {
+                tagline: "Mystery in perfect symmetry",
+                facets: "58 facets",
+                image: "../images/Asscher.jpg",
+                description: "Quietly mesmerizing, deeply complex, and more beautiful the longer you look. You have an old soul and a refined eye — you notice things others miss. The asscher cut's windmill interior is like a labyrinth of mirrors; enter and you lose yourself. People feel that way about you too."
+            },
+            "Heart": {
+                tagline: "Love, undisguised",
+                facets: "59 facets",
+                image: "../images/Heart.jpg",
+                description: "The ultimate romantic — you wear your heart openly and love fiercely, without apology. The heart cut is the rarest and most expressive of all diamond shapes, chosen only by those who feel everything at full volume. First mentioned in a letter from Mary Queen of Scots in 1562, it has always belonged to the brave. That's you."
+            }
+        };
+
+        /* ── State ── */
+        let currentQ = 0;
+        let selectedOption = null;
+        const scores = { Round: 0, Princess: 0, Emerald: 0, Oval: 0, Pear: 0, Marquise: 0, Cushion: 0, Radiant: 0, Asscher: 0, Heart: 0 };
+
+        /* ── Render question ── */
+        function renderQuestion() {
+            const q = questions[currentQ];
+            selectedOption = null;
+
+            document.getElementById("questionNum").textContent = `Question ${currentQ + 1}`;
+            document.getElementById("questionText").textContent = q.text;
+            document.getElementById("progressLabel").textContent = `Question ${currentQ + 1} of ${questions.length}`;
+            document.getElementById("progressFill").style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+            document.getElementById("nextBtn").disabled = true;
+
+            const container = document.getElementById("optionsContainer");
+            container.innerHTML = "";
+
+            q.options.forEach((opt, i) => {
+                const div = document.createElement("div");
+                div.className = "quiz-option";
+                div.innerHTML = `
+                    <div class="option-dot"></div>
+                    <span class="option-letter">${opt.letter}.</span>
+                    <span class="option-text">${opt.text}</span>
+                `;
+                div.addEventListener("click", () => selectOption(div, i));
+                container.appendChild(div);
+            });
+        }
+
+        /* ── Select an option ── */
+        function selectOption(el, index) {
+            document.querySelectorAll(".quiz-option").forEach(o => o.classList.remove("selected"));
+            el.classList.add("selected");
+            selectedOption = index;
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        /* ── Advance to next question ── */
+        function nextQuestion() {
+            if (selectedOption === null) return;
+
+            // Add scores
+            const chosen = questions[currentQ].options[selectedOption];
+            chosen.cuts.forEach(cut => { scores[cut] += 2; });
+
+            // Animate out
+            const card = document.getElementById("quizCard");
+            card.classList.add("fade-out");
+
+            setTimeout(() => {
+                card.classList.remove("fade-out");
+                currentQ++;
+
+                if (currentQ < questions.length) {
+                    renderQuestion();
+                } else {
+                    showResult();
+                }
+            }, 350);
+        }
+
+        /* ── Show result ── */
+        function showResult() {
+            // Find winner
+            const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+            const data = results[winner];
+
+            document.getElementById("resultName").textContent = winner === "Round" ? "Round Brilliant" : winner + " Cut";
+            document.getElementById("resultTagline").textContent = data.tagline;
+            document.getElementById("resultImg").src = data.image;
+            document.getElementById("resultImg").alt = winner + " diamond cut";
+            document.getElementById("resultFacets").textContent = data.facets;
+            document.getElementById("resultDesc").textContent = data.description;
+
+            document.getElementById("quizCard").style.display = "none";
+            document.getElementById("progressWrap").style.display = "none";
+            document.getElementById("resultCard").style.display = "block";
+        }
+
+        /* ── Restart ── */
+        function restartQuiz() {
+            currentQ = 0;
+            selectedOption = null;
+            Object.keys(scores).forEach(k => scores[k] = 0);
+
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("quizCard").style.display = "block";
+            document.getElementById("progressWrap").style.display = "block";
+
+            renderQuestion();
+        }
+
+        /* ── Init ── */
+        renderQuestion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+/* ── Resume Hero ── */
+.resume-hero {
+    padding: 5rem 2rem 4rem;
+    display: flex;
+    justify-content: center;
+}
+
+.resume-hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+    max-width: 1000px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    border: 1px solid var(--blush);
+}
+
+.resume-hero-photo-wrap {
+    flex-shrink: 0;
+}
+
+.resume-hero-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid var(--gold);
+    box-shadow: 0 8px 30px rgba(201, 168, 124, 0.25);
+}
+
+.resume-sparkles {
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.resume-hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--deep-rose);
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.resume-title-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.resume-hero-mission {
+    font-size: 0.93rem;
+    color: #4a2540;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+.resume-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.stat-pill {
+    background: var(--blush);
+    color: var(--deep-rose);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-family: 'Lato', sans-serif;
+}
+
+/* ── About Section ── */
+.resume-about-section {
+    background-color: white;
+    padding: 5rem 0;
+}
+
+.resume-about-photo {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 18px;
+    border: 1px solid var(--blush);
+    box-shadow: 0 12px 40px rgba(201, 86, 126, 0.1);
+    display: block;
+    margin: 0 auto;
+}
+
+.resume-body-text {
+    font-size: 0.95rem;
+    color: #4a2540;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+}
+
+.resume-body-text strong {
+    color: var(--deep-rose);
+    font-weight: 400;
+}
+
+/* ── Resume Content Section ── */
+.resume-content-section {
+    background-color: var(--cream);
+    padding: 5rem 0;
+}
+
+.resume-block {
+    margin-bottom: 3rem;
+}
+
+.resume-section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: var(--deep-rose);
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.resume-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 1.8rem;
+}
+
+.resume-entry {
+    padding-bottom: 1.8rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid var(--blush);
+}
+
+.resume-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.resume-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.resume-entry-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--deep-rose);
+    margin: 0;
+}
+
+.resume-entry-date {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.resume-entry-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #c9922a;
+    margin-bottom: 0.3rem;
+}
+
+.resume-entry-desc {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 0.75rem;
+}
+
+.resume-entry-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resume-entry-list li {
+    font-size: 0.88rem;
+    color: #4a2540;
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--blush);
+    line-height: 1.6;
+}
+
+.resume-entry-list li::before {
+    content: "✦  ";
+    color: var(--gold);
+    font-size: 0.65rem;
+}
+
+/* ── Skills ── */
+.skills-category-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--blush);
+    color: var(--deep-rose);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-family: 'Lato', sans-serif;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.skill-tag:hover {
+    background: var(--blush);
+    border-color: var(--deep-rose);
+}
+
+.resume-side-photo {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid var(--blush);
+    box-shadow: 0 10px 30px rgba(201, 86, 126, 0.1);
+    display: block;
+}
+
+/* ── Work Gallery ── */
+.resume-gallery-section {
+    background-color: white;
+    padding: 5rem 0 6rem;
+}
+
+.gallery-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #d988b8;
+    margin-top: 1rem;
+}
+
+.work-gallery {
+    columns: 4;
+    column-gap: 1rem;
+}
+
+.gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--blush);
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.03);
+}
+
+/* ── Image Strips ── */
+.img-strip-3,
+.img-strip-4 {
+    display: flex;
+    gap: 0;
+}
+
+.img-strip-3 .strip-item,
+.img-strip-4 .strip-item {
+    flex: 1;
+    overflow: hidden;
+}
+
+.strip-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.strip-item:hover img {
+    transform: scale(1.03);
+}
+
+/* ── Accent image pairs ── */
+.about-accent-pair,
+.section-accent-pair {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.about-accent-pair .accent-img,
+.section-accent-pair .accent-img {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--blush);
+}
+
+.about-accent-pair .accent-img img,
+.section-accent-pair .accent-img img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.about-accent-pair .accent-img:hover img,
+.section-accent-pair .accent-img:hover img {
+    transform: scale(1.04);
+}
+
+.section-accent-pair {
+    margin-bottom: 2.5rem;
+}
+
+/* ── Single about accent ── */
+.about-single-accent {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 12px;
+    border: 1px solid var(--blush);
+    aspect-ratio: 1;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ── Skills accent image ── */
+.skills-accent-img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--blush);
+    aspect-ratio: 1;
+    object-fit: contain;
+    display: block;
+}
+
+/* ── Sidebar photo pair ── */
+.sidebar-photo-pair {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.sidebar-photo-pair .resume-side-photo {
+    flex: 1;
+    width: 0;
+    max-width: none;
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: top;
+    border-radius: 14px;
+    border: 1px solid var(--blush);
+    box-shadow: 0 10px 30px rgba(201, 86, 126, 0.1);
+}
+
+/* ── Active nav ── */
+.nav-link.active {
+    color: var(--deep-rose) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+    .resume-hero-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 2rem;
+    }
+
+    .resume-hero-stats {
+        justify-content: center;
+    }
+
+    .work-gallery {
+        columns: 2;
+    }
+
+    .img-strip-4 {
+        flex-wrap: wrap;
+    }
+
+    .img-strip-4 .strip-item {
+        flex: 0 0 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .work-gallery {
+        columns: 2;
+    }
+
+    .img-strip-3 {
+        flex-wrap: wrap;
+    }
+
+    .img-strip-3 .strip-item {
+        flex: 0 0 100%;
+    }
+}

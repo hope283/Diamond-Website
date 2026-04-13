@@ -1,0 +1,137 @@
+/* ============================================
+   Scrapbook — scattered ring images with
+   hover tooltip linking to the résumé page.
+   Used on: index, cuts, grimoire pages.
+   ============================================ */
+
+.scrapbook-section {
+    padding: 3rem 1rem 4rem;
+}
+
+.scrapbook-heading {
+    text-align: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: #c9567e;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+}
+
+.scrapbook-sub {
+    text-align: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #d988b8;
+    margin-bottom: 2.5rem;
+}
+
+/* Grid layout — generous gap prevents any overlap */
+.scrapbook-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 2.5rem;
+    padding: 1rem 2rem;
+    justify-items: center;
+    align-items: center;
+}
+
+/* ── Each scattered item ── */
+.scrapbook-item {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    z-index: 1;
+    transition: z-index 0s;
+}
+
+.scrapbook-item:hover {
+    z-index: 20;
+}
+
+.scrapbook-item img {
+    width: 110px;
+    display: block;
+    filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.15));
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* ── Hover tooltip ── */
+.ring-tooltip {
+    position: absolute;
+    bottom: -2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9567e;
+    color: white;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1px;
+    transition: opacity 0.25s ease;
+}
+
+.scrapbook-item:hover .ring-tooltip {
+    opacity: 1;
+}
+
+/* ── Tilt variants — max ±15° so tilted corners never reach neighbours ── */
+.t-n15 img { transform: rotate(-15deg); }
+.t-n15:hover img { transform: rotate(-15deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n10 img { transform: rotate(-10deg); }
+.t-n10:hover img { transform: rotate(-10deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n8 img { transform: rotate(-8deg); }
+.t-n8:hover img { transform: rotate(-8deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n5 img { transform: rotate(-5deg); }
+.t-n5:hover img { transform: rotate(-5deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n3 img { transform: rotate(-3deg); }
+.t-n3:hover img { transform: rotate(-3deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p4 img { transform: rotate(4deg); }
+.t-p4:hover img { transform: rotate(4deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p8 img { transform: rotate(8deg); }
+.t-p8:hover img { transform: rotate(8deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p12 img { transform: rotate(12deg); }
+.t-p12:hover img { transform: rotate(12deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p15 img { transform: rotate(15deg); }
+.t-p15:hover img { transform: rotate(15deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p22 img { transform: rotate(22deg); }
+.t-p22:hover img { transform: rotate(22deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p28 img { transform: rotate(28deg); }
+.t-p28:hover img { transform: rotate(28deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n12 img { transform: rotate(-12deg); }
+.t-n12:hover img { transform: rotate(-12deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-n20 img { transform: rotate(-20deg); }
+.t-n20:hover img { transform: rotate(-20deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+.t-p18 img { transform: rotate(18deg); }
+.t-p18:hover img { transform: rotate(18deg) scale(1.1); filter: drop-shadow(4px 6px 14px rgba(0,0,0,0.25)); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .scrapbook-strip {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 2rem;
+    }
+
+    .scrapbook-item img {
+        width: 90px;
+    }
+}
